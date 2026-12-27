@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6efe3">
+  <meta name="description" content="Website cafe">
+  <title>Cafe</title>
+  <link id="favicon" rel="icon">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Order matters. The configuration loads before content and interactions. -->
+  <script src="config.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <noscript><p class="noscript-notice">Aktifkan JavaScript untuk menampilkan informasi cafe.</p></noscript>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#home" data-brand>
+        <img data-logo alt="" width="43" height="43">
+        <span class="brand-name"><span data-brand-primary></span><small data-brand-secondary></small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Buka navigasi"><span></span><span></span></button>
+      <nav id="navigation" class="navigation" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#menu">Menu</a>
+        <a class="nav-link" href="#gallery">Gallery</a>
+        <a class="nav-link" href="#visit">Visit</a>
+      </nav>
+      <a class="header-cta" href="#visit">Visit Us <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span data-field="hero.eyebrow"></span></div>
+          <h1><span data-field="hero.headline"></span><br><em data-field="hero.accent"></em></h1>
+          <p data-field="hero.description"></p>
+          <a class="button button-dark" href="#menu">Explore Menu <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-photo" data-image="hero.image" fetchpriority="high">
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <defs><path id="seal-circle" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+              <text><textPath href="#seal-circle" startOffset="0%" data-field="sealText"></textPath></text>
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M31 57h38 M36 62h28 M40 67h20 M38 55a12 12 0 0 1 24 0 M50 36v-4 M39 40l-3-4 M61 40l3-4 M34 48l-5-2 M66 48l5-2"/>
+              </g>
+            </svg>
+          </div>
+          <span class="photo-caption" data-field="hero.caption"></span>
+        </div>
+      </div>
+    </section>
+    <div class="info-strip">
+      <div class="wrap strip-inner">
+        <span><span class="strip-icon" aria-hidden="true">✳</span><span data-field="location.short"></span></span>
+        <span><span class="strip-icon" aria-hidden="true">◷</span><span data-field="hoursSummary"></span></span>
+        <span class="strip-note" data-field="tagline"></span>
+      </div>
+    </div>
+    <section id="about" class="section about wrap">
+      <div class="about-image"><img data-image="about.image" loading="lazy"></div>
+      <div class="about-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> 01 / ABOUT US</div>
+        <h2><span data-field="about.heading"></span> <em data-field="about.accent"></em></h2>
+        <div id="about-paragraphs"></div>
+      </div>
+    </section>
+    <section id="menu" class="section menu-section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> 02 / OUR SELECTION</div><h2>Featured <em>Menu.</em></h2></div>
+          <p data-field="menuDescription"></p>
+        </div>
+        <div class="menu-grid" id="menu-items"></div>
+      </div>
+    </section>
+    <section id="gallery" class="section wrap">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 03 / GALLERY</div><h2>Inside <em data-field="galleryTitle"></em></h2></div><p data-field="galleryDescription"></p></div>
+      <div class="gallery-grid" id="gallery-items"></div>
+    </section>
+    <section id="visit" class="visit-section">
+      <div class="wrap visit-inner">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> 04 / VISIT US</div><h2><span data-field="visit.heading"></span> <em data-field="visit.accent"></em></h2><p data-field="visit.description"></p></div>
+        <div class="visit-details">
+          <div><h3>Location</h3><p id="address"></p></div>
+          <div><h3>Opening Hours</h3><p id="hours"></p></div>
+          <div id="maps-link"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="brand" href="#home" data-brand><img data-logo alt="" width="43" height="43"><span class="brand-name"><span data-brand-primary></span><small data-brand-secondary></small></span></a>
+        <div class="footer-contact"><span>Contact</span><div id="contact-links"></div></div>
+        <a class="back-top" href="#home">Back to top ↑</a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> <span data-field="name"></span> <span data-field="footer.notice"></span></span><span data-field="footer.location"></span></div>
+    </div>
+  </footer>
+  <dialog class="lightbox" aria-label="Pratinjau galeri">
+    <button class="close-lightbox" type="button" aria-label="Tutup foto">×</button>
+    <img alt="" hidden>
+    <div class="image-status" role="status" hidden>Foto tidak dapat dimuat.</div>
+    <p></p>
+  </dialog>
+</body>
+</html>
