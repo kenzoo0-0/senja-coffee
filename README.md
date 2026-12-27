@@ -28,6 +28,20 @@ The page reads client content from `config.js`. `content.js` renders it and `scr
 
 The included photos are illustrative stock images from Unsplash. Replace them with approved client photos when appropriate.
 
+### GitHub Pages project sites
+
+For a project site such as `https://USERNAME.github.io/senja-coffee/`, publish
+`index.html`, the CSS and JavaScript files, and the entire `assets/` folder
+from the same publishing directory. Keep paths in `config.js` relative to
+that directory, for example `assets/latte.jpg`. Avoid domain-root paths such
+as `/assets/latte.jpg` in CSS or HTML. The content renderer also resolves
+leading-slash local image paths relative to the page directory.
+
+GitHub Pages filenames are case-sensitive. Check that the committed filename
+and extension match the path exactly, including `assets/` and `fonts/`.
+Verify that the publishing branch and folder contain the images. A local
+file that was never committed will not be available on the published site.
+
 ## Location and contact links
 
 - Set `location.city`, `country` and the address lines in `location.address`.

@@ -19,6 +19,10 @@
   };
   const get = path => path.split('.').reduce((value, key) => value?.[key], view);
   const byId = id => document.getElementById(id);
+  // Resolve project assets against the page directory on Live Server and
+  // GitHub Pages (e.g. /senja-coffee/). A leading / in a local asset path
+  // should not send the request to the domain root.
+  const assetUrl = path => new URL(path.replace(/^\/(?!\/)/, ''), document.baseURI).href;
   const element = (tag, text, className) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = resolve(text);
@@ -32,18 +36,18 @@
     return node;
   };
   function setImage(node, data) {
-    node.src = data.src;
+    node.src = assetUrl(data.src);
     node.alt = resolve(data.alt);
     if (data.width) node.width = data.width;
     if (data.height) node.height = data.height;
   }
   document.title = `${config.name} — ${resolve(config.tagline)}`;
   document.querySelector('meta[name="description"]').content = resolve(config.hero.description);
-  byId('favicon').href = config.logo;
+  byId('favicon').href = assetUrl(config.logo);
   document.querySelectorAll('[data-field]').forEach(node => {
     node.textContent = resolve(get(node.dataset.field));
   });
-  document.querySelectorAll('[data-logo]').forEach(node => { node.src = config.logo; });
+  document.querySelectorAll('[data-logo]').forEach(node => { node.src = assetUrl(config.logo); });
   document.querySelectorAll('[data-brand]').forEach(node => {
     node.setAttribute('aria-label', `${config.name}, beranda`);
     node.querySelector('[data-brand-primary]').textContent = words[0];
@@ -62,7 +66,7 @@
   });
   config.gallery.forEach(item => {
     const link = element('a', undefined, 'gallery-item');
-    link.href = item.src;
+    link.href = assetUrl(item.src);
     link.dataset.caption = resolve(item.caption);
     link.setAttribute('aria-label', `Perbesar foto ${resolve(item.caption)}`);
     link.append(image(item));
