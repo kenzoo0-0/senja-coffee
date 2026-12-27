@@ -30,9 +30,9 @@ window.CAFE_CONFIG = {
       "Datang untuk bekerja, bertemu teman, atau sekadar menikmati waktu sendiri. Selalu ada tempat untukmu di sini."
     ],
     image: {
-      src: "assets/latte.jpg",
-      alt: "Susu dituangkan ke dalam secangkir latte",
-      width: 1800, height: 1007
+      src: "assets/interior.jpg",
+      alt: "Sudut interior kafe dengan tanaman dan kursi",
+      width: 1800, height: 1234
     }
   },
 
